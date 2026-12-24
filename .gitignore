@@ -1,0 +1,42 @@
+# --- Виртуальное окружение ---
+.venv/
+venv/
+env/
+
+# --- IDE (PyCharm, VS Code) ---
+.idea/
+.vscode/
+*.iml
+
+# --- Python (скомпилированные файлы, кэш) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# --- Отчёты о покрытии кода (pytest-cov) ---
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# --- Секреты и переменные окружения ---
+.env
+.env.local
+.env.*.local
+
+# --- Логи и временные файлы ---
+*.log
+*.tmp
+*.swp
+*~
+
+# --- БД (если локальная) ---
+*.db
+*.sqlite3
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
