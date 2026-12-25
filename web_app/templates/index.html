@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SROO — Центр обработки обращений</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/appeals">Обращения</a>
+        <a href="/executors">Исполнители</a>
+        <a href="/integrations">Интеграции</a>
+    </nav>
+    <div class="container">
+        <h1>Центр интеллектуальной обработки клиентских обращений</h1>
+        <p>Конфигурация 1С «Система регистрации и обработки обращений» 1.0.1.1</p>
+        <p>Модель DeepSeek → признаки (category / priority / tone) → бизнес-решения в 1С</p>
+        <div class="cards">
+            <a href="/appeals" class="card">
+                <h3>📋 Обращения</h3>
+                <p>Карточки, классификация, SLA</p>
+            </a>
+            <a href="/executors" class="card">
+                <h3>👷 Исполнители</h3>
+                <p>Распределение по компетенциям</p>
+            </a>
+            <a href="/integrations" class="card">
+                <h3>⚙️ Интеграции</h3>
+                <p>Настройки, промпты, лог HTTP</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

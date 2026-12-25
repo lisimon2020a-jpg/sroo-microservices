@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Исполнители — SROO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/appeals">Обращения</a>
+        <a href="/executors">Исполнители</a>
+        <a href="/integrations">Интеграции</a>
+    </nav>
+    <div class="container">
+        <h1>Исполнители</h1>
+
+        {% if error %}
+        <div class="error">Ошибка: {{ error }}</div>
+        {% endif %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ФИО</th>
+                    <th>Специализация</th>
+                    <th>Линия</th>
+                    <th>Балл</th>
+                    <th>Открытые</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in executors %}
+                <tr>
+                    <td>{{ e.id }}</td>
+                    <td>{{ e.name }}</td>
+                    <td>{{ e.specialization }}</td>
+                    <td>{{ e.line }}</td>
+                    <td>{{ e.skillScore }}</td>
+                    <td>{{ e.openCount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <h3>Пороги квалификации по приоритету</h3>
+            <table class="small">
+                <tr><th>Приоритет</th><th>Мин. балл</th></tr>
+                <tr><td>Срочный (5)</td><td>&gt; 4.0</td></tr>
+                <tr><td>Высокий (4)</td><td>&gt; 3.0</td></tr>
+                <tr><td>Средний (3)</td><td>&gt; 2.0</td></tr>
+                <tr><td>Низкий (1–2)</td><td>&gt; 0.0</td></tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

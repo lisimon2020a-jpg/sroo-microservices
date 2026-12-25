@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интеграции — SROO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/appeals">Обращения</a>
+        <a href="/executors">Исполнители</a>
+        <a href="/integrations">Интеграции</a>
+    </nav>
+    <div class="container">
+        <h1>Интеграции и настройки</h1>
+
+        {% if error %}
+        <div class="error">Ошибка: {{ error }}</div>
+        {% endif %}
+
+        <h2>Настройки подключения</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ключ</th>
+                    <th>Название</th>
+                    <th>URL</th>
+                    <th>Токен</th>
+                    <th>Таймаут</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in settings %}
+                <tr>
+                    <td><code>{{ s.key }}</code></td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.url }}</td>
+                    <td>{{ s.token or '—' }}</td>
+                    <td>{{ s.timeoutSeconds }} с</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Лог HTTP-запросов</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>Действие</th>
+                    <th>HTTP</th>
+                    <th>Описание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in log %}
+                <tr>
+                    <td>{{ l.id }}</td>
+                    <td>{{ l.period }}</td>
+                    <td><code>{{ l.action }}</code></td>
+                    <td><span class="http-{{ l.httpStatus }}">{{ l.httpStatus }}</span></td>
+                    <td>{{ l.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

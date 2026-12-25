@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обращения — SROO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/appeals">Обращения</a>
+        <a href="/executors">Исполнители</a>
+        <a href="/integrations">Интеграции</a>
+    </nav>
+    <div class="container">
+        <h1>Обращения</h1>
+
+        {% if error %}
+        <div class="error">Ошибка: {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/appeals/create" class="create-form">
+            <h3>Создать обращение (DeepSeek)</h3>
+            <textarea name="text" rows="3" placeholder="Вставьте текст обращения клиента..." required></textarea>
+            <select name="sourceType">
+                <option value="СозданиеИзФормыОбработки">Создание из формы</option>
+                <option value="Телеграм">Telegram</option>
+                <option value="Сайт">Сайт</option>
+                <option value="Почта">Почта</option>
+                <option value="Аудио">Аудио</option>
+            </select>
+            <button type="submit">Создать (классификация LLM)</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Наименование</th>
+                    <th>Тип (ИИ)</th>
+                    <th>Приоритет</th>
+                    <th>Тон</th>
+                    <th>Статус</th>
+                    <th>Подтв.</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in appeals %}
+                <tr>
+                    <td>{{ a.id }}</td>
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.typeAI }}</td>
+                    <td>
+                        <span class="priority-{{ a.priorityNumber }}">{{ a.priority }} ({{ a.priorityNumber }})</span>
+                    </td>
+                    <td>{{ a.tone }}</td>
+                    <td><span class="status-{{ a.status }}">{{ a.status }}</span></td>
+                    <td>{{ '✅' if a.classificationConfirmed else '⬜' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
